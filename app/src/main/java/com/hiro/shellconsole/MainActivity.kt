@@ -32,6 +32,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -140,7 +141,7 @@ private fun HiroShellScreen() {
         output = "Perfil solicitado: $name\n$commands\n\nAguarde a execução..."
     }
 
-    androidx.compose.runtime.LaunchedEffect(Unit) { refreshInfo() }
+    LaunchedEffect(Unit) { refreshInfo() }
 
     Column(
         modifier = Modifier.fillMaxSize().background(Color.Black).verticalScroll(rememberScrollState()).padding(18.dp),
@@ -212,14 +213,7 @@ private fun HiroShellScreen() {
         Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(24.dp), modifier = Modifier.fillMaxWidth().border(1.dp, Border, RoundedCornerShape(24.dp))) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("TERMINAL", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
-                OutlinedTextField(
-                    value = command,
-                    onValueChange = { command = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    label = { Text("Digite um comando") },
-                    singleLine = true,
-                    shape = RoundedCornerShape(14.dp)
-                )
+                OutlinedTextField(value = command, onValueChange = { command = it }, modifier = Modifier.fillMaxWidth(), label = { Text("Digite um comando") }, singleLine = true, shape = RoundedCornerShape(14.dp))
                 Button(onClick = { runShell(command) }, enabled = !busy, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = HiroBlue)) {
                     Text(if (busy) "Executando..." else "Executar comando")
                 }
@@ -234,9 +228,7 @@ private fun HiroShellScreen() {
                 if (history.isNotEmpty()) {
                     Text("Histórico", color = Muted, fontSize = 11.sp)
                     history.take(5).forEach { item ->
-                        OutlinedButton(onClick = { command = item }, modifier = Modifier.fillMaxWidth()) {
-                            Text(item, maxLines = 1)
-                        }
+                        OutlinedButton(onClick = { command = item }, modifier = Modifier.fillMaxWidth()) { Text(item, maxLines = 1) }
                     }
                 }
             }
@@ -257,8 +249,8 @@ private fun Metric(label: String, value: String) {
 @Composable
 private fun ModeButton(label: String, selected: Boolean, onClick: () -> Unit) {
     if (selected) {
-        Button(onClick = onClick, colors = ButtonDefaults.buttonColors(containerColor = HiroBlue), modifier = Modifier.weight(1f)) { Text(label) }
+        Button(onClick = onClick, colors = ButtonDefaults.buttonColors(containerColor = HiroBlue), modifier = Modifier.width(104.dp)) { Text(label, maxLines = 1) }
     } else {
-        OutlinedButton(onClick = onClick, modifier = Modifier.weight(1f)) { Text(label) }
+        OutlinedButton(onClick = onClick, modifier = Modifier.width(104.dp)) { Text(label, maxLines = 1) }
     }
 }
